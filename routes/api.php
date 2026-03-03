@@ -10,4 +10,8 @@ Route::get('/user', function (Request $request) {
 
 Route::prefix('admin')->group(function () {
     Route::post('/register', [AdminController::class, 'register']);
+    Route::post('/login', [AdminController::class, 'login']);
 });
+
+// Electricity bill calculation API
+Route::post('/bill/calculate', [\App\Http\Controllers\BillController::class, 'calculate']);
